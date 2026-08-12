@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: hais-postgres
+    environment:
+      POSTGRES_DB: haisdb
+      POSTGRES_USER: haisuser
+      POSTGRES_PASSWORD: HaisPassword123
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "haisuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hais-net
+
+  backend:
+    image: hais-backend:local
+    container_name: hais-backend
+    ports:
+      - 8080:8080
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/haisdb
+      SPRING_DATASOURCE_USERNAME: haisuser
+      SPRING_DATASOURCE_PASSWORD: HaisPassword123
+      JWT_SECRET: change-me-in-production
+      JWT_EXPIRATION_MS: 3600000
+    volumes:
+      - ./backend/logs:/var/log/hais-backend
+      - ./backend/uploads:/app/uploads
+    networks:
+      - hais-net
+
+  frontend:
+    image: hais-frontend:local
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: hais-frontend
+    ports:
+      - 5173:4173
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080/api
+    volumes:
+      - ./frontend/uploads:/app/uploads
+      - ./frontend/dist:/app/dist
+    networks:
+      - hais-net
+
+volumes:
+  postgres-data:
+  backend-logs: {}
+  frontend-uploads: {}
+  frontend-node-modules: {}
+networks:
+  hais-net:
+    external: true
