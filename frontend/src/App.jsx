@@ -220,7 +220,7 @@ function App() {
             {openWindows.length === 0 && (
               <div style={styles.placeholderBox}>
                 <p style={{ margin: 0, color: '#8b949e' }}>
-                  Abre una ventana desde la barra lateral o los botones superiores para empezar.
+                  Abre uua ventana desde la barra lateral o los botones superiores para empezar.
                 </p>
               </div>
             )}
