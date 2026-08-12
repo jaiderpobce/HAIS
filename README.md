@@ -82,7 +82,7 @@ docker compose up -d
 ```
 
 Notas y recomendaciones
-- Cambia `jwt.secret` en `backend/src/main/resources/application.yml` o via `JWT_SECRET` en Compose antes de usar este entorno fuera de desarrollo.
+- Cambia   `jwt.secret` en `backend/src/main/resources/application.yml` o via `JWT_SECRET` en el  Compose antes de usar este entorno fuera de desarrollo.
 - Para desarrollo iterativo del backend es más rápido usar `mvn spring-boot:run` localmente y mantener Compose sólo para Postgres y frontend si lo prefieres.
 - Si necesitas que Compose gestione la red `hais-net`, elimina el contenedor postgres creado manualmente y deja que Compose lo cree (ya está configurado para usar la red interna en `docker-compose.yml`).
 Persistencia en carpetas del host
